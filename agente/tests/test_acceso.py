@@ -31,7 +31,7 @@ def test_hash_sin_signo_de_pesos_y_verificable():
 
 
 def test_sin_sesion_redirige_y_con_sesion_entra(repo, persona, con_clave):
-    cliente = TestClient(crear_app(repo, PuenteQuieto()), base_url="https://rous.majodelarous.dev")
+    cliente = TestClient(crear_app(repo, PuenteQuieto()), base_url="https://app.sabia.majodelarous.dev")
     r = cliente.get("/control", follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"].startswith("/entrar")
     assert cliente.get("/control/estado").status_code == 401
@@ -80,7 +80,7 @@ def test_sesion_vencida_o_alterada(monkeypatch):
 
 def test_fuentes_del_panel_sin_sesion_y_solo_las_propias(repo, persona, con_clave):
     """La página de entrar usa las fuentes: se sirven sin sesión, pero solo las de la carpeta."""
-    cliente = TestClient(crear_app(repo, PuenteQuieto()), base_url="https://rous.majodelarous.dev")
+    cliente = TestClient(crear_app(repo, PuenteQuieto()), base_url="https://app.sabia.majodelarous.dev")
     r = cliente.get("/estatico/fuentes/manrope-500.woff2")
     assert r.status_code == 200 and r.headers["content-type"] == "font/woff2"
     assert r.content[:4] == b"wOF2"

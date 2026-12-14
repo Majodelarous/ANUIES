@@ -59,7 +59,7 @@ variable "rama" {
 variable "dominio" {
   description = "Dominio del panel. Terraform crea el registro A en Cloudflare hacia la IP fija."
   type        = string
-  default     = "rous.majodelarous.dev"
+  default     = "app.sabia.majodelarous.dev"
 }
 
 variable "zona_cloudflare" {
