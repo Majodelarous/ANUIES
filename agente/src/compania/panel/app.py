@@ -21,7 +21,7 @@ from compania.dominio import bienestar
 from compania.dominio.modelos import Horario, MensajeFamiliar, NivelAlerta, Recordatorio, Semaforo
 from compania.infraestructura.puente_whatsapp import ControlPuente
 from compania.infraestructura.repositorio import Repositorio
-from compania.panel import acceso, control
+from compania.panel import acceso, control, marca
 
 CSS = (Path(__file__).parent / "estilos.css").read_text(encoding="utf-8")
 
@@ -106,13 +106,15 @@ def marco(titulo: str, cuerpo: str, actual: str, quien: str = "") -> str:
     return f"""<!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(titulo)}</title>
+<title>{escape(titulo)} · Sabia</title>
+<meta name="theme-color" content="#FAF8F3">
+{marca.FAVICON}
 <style>{CSS}</style></head>
 <body>
-<header class="barra"><div class="contenido"><span class="marca">Compañía por voz</span>
-<nav>{nav}{SALIR if os.getenv("PANEL_CLAVE_HASH") else ""}</nav>{f'<span class="quien">{escape(quien)}</span>' if quien else ""}</div></header>
+<header class="barra"><div class="contenido">{marca.LOGO}
+{f'<span class="quien">{escape(quien)}</span>' if quien else ""}<nav>{nav}{SALIR if os.getenv("PANEL_CLAVE_HASH") else ""}</nav></div></header>
 <main>{cuerpo}</main>
-<footer><div class="contenido"><p>La señal de bienestar es una tendencia, no un diagnóstico.
+<footer><div class="contenido">{marca.RAMITA}<p>La señal de bienestar es una tendencia, no un diagnóstico.
 Si hay riesgo, llame a la Línea de la Vida: 800 911 2000, las 24 horas.</p></div></footer>
 </body></html>"""
 
@@ -213,6 +215,7 @@ def crear_app(repo: Repositorio | None = None, puente: ControlPuente | None = No
         return RedirectResponse(f"/?persona_id={persona_id}#cuidado", status_code=303)
 
     control.registrar(app, repo, puente or ControlPuente(), marco)
+    marca.registrar(app)
     acceso.proteger(app, CSS)
     return app
 
@@ -276,7 +279,7 @@ def pagina(datos: dict) -> str:
         else "Rous le pedirá permiso en la próxima llamada antes de guardar recuerdos."
     )
     cuerpo = f"""<section class="portada"><div class="contenido">
-<h1>¿Cómo ha estado {e(persona.trato)}?</h1>
+<h1>¿Cómo ha estado <em>{e(persona.trato)}</em>?</h1>
 <div class="senal {senal.semaforo.value}">
   <span class="figura" aria-hidden="true"></span>
   <div><p class="estado">{titulo}</p><p>{explicacion}</p>

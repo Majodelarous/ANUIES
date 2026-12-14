@@ -107,7 +107,7 @@ def registrar(app: FastAPI, repo: Repositorio, puente: ControlPuente, pagina_bas
             )
         salida = io.BytesIO()
         segno.make(texto, error="l").save(
-            salida, kind="svg", scale=6, border=3, dark="#1d2a2b", xmldecl=False
+            salida, kind="svg", scale=6, border=3, dark="#16201C", xmldecl=False
         )
         return Response(salida.getvalue(), media_type="image/svg+xml", headers={"Cache-Control": "no-store"})
 
@@ -342,7 +342,7 @@ def cuerpo_control(repo: Repositorio, aviso: str, tipo: str) -> str:
 
     return f"""{aviso_html}
 <section class="portada" id="estado"><div class="contenido">
-<h1>Control de Rous</h1>
+<h1>Control de <em>Rous</em></h1>
 <p>Desde aquí se hace todo lo que antes era por comandos. Si es la primera vez, sigue la <a href="/guia">guía de la demo</a>.</p>
 <dl class="estado-vivo" aria-live="polite">
 <div><dt>WhatsApp de la asistente</dt><dd data-estado="whatsapp">Revisando...</dd></div>
@@ -388,10 +388,10 @@ def cuerpo_control(repo: Repositorio, aviso: str, tipo: str) -> str:
 <div class="rejilla separada">{editar_activa}
 <form method="post" action="/control/personas">
 <h3>Registrar a otra persona</h3>
-<label>Nombre<input name="nombre" required maxlength="80" placeholder="Amada López"></label>
-<label>Cómo le gusta que le digan<input name="trato" required maxlength="60" placeholder="abuelita Amada"></label>
+<label>Nombre<input name="nombre" required maxlength="80" placeholder="Carmen Ruiz"></label>
+<label>Cómo le gusta que le digan<input name="trato" required maxlength="60" placeholder="doña Carmen"></label>
 <label>WhatsApp con código de país<input name="telefono" inputmode="numeric" placeholder="522221234567"></label>
-<label>Contacto de emergencia<input name="contacto" maxlength="80" placeholder="Su hija Elena, 522221234567"></label>
+<label>Contacto de emergencia<input name="contacto" maxlength="80" placeholder="Su hija, 522221234567"></label>
 <label class="casilla"><input type="checkbox" name="consentimiento" value="si"> Ya firmó el consentimiento por escrito</label>
 <label class="casilla"><input type="checkbox" name="activar" value="si" checked> Usar este perfil desde ahora</label>
 <button type="submit">Registrar persona</button></form></div>
@@ -476,7 +476,7 @@ SCRIPT_ESTADO = """<script>
 
 
 GUIA = """<section class="portada"><div class="contenido">
-<h1>Guía de la demo</h1>
+<h1>Guía de la <em>demo</em></h1>
 <p>Qué revisar antes de grabar y en qué orden mostrar cada función. Todo se hace desde el <a href="/control">control</a> y la <a href="/">página de la familia</a>.</p>
 </div></section>
 

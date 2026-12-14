@@ -23,6 +23,8 @@ from html import escape
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
+from compania.panel import marca
+
 COOKIE = "rous_sesion"
 DURACION_S = 7 * 24 * 3600
 ITERACIONES = 600_000
@@ -30,6 +32,7 @@ VENTANA_S = 15 * 60
 MAX_POR_IP = 5
 MAX_TOTAL = 40
 LIBRES = {"/entrar"}
+LIBRES_PREFIJO = (marca.RUTA_ESTATICA,)  # fuentes del panel: la página de entrar también las usa
 
 
 def _b64(datos: bytes) -> str:
@@ -121,10 +124,14 @@ def pagina_entrar(css: str, error: str = "", siguiente: str = "/control") -> str
 <html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Entrar al panel</title><style>{css}</style></head>
+<title>Entrar al panel · Sabia</title>
+<meta name="theme-color" content="#F6F1E8">
+{marca.FAVICON}
+<style>{css}</style></head>
 <body><main class="entrar"><div class="contenido">
-<p class="marca">Compañía por voz</p>
+<p class="marca">{marca.RAMITA}<span>Sabia</span></p>
 <h1>Entrar al panel</h1>
+<p class="lema">Para la familia y quien cuida: llamadas, recordatorios y cómo ha estado.</p>
 {aviso}
 <form method="post" action="/entrar">
 <input type="hidden" name="siguiente" value="{escape(destino_seguro(siguiente))}">
@@ -144,7 +151,7 @@ def proteger(app: FastAPI, css: str, acceso: Acceso | None = None) -> Acceso:
                 "Genera una con: uv run compania-panel-clave</p>",
                 status_code=503,
             )
-        if not acceso.activo or request.url.path in LIBRES:
+        if not acceso.activo or request.url.path in LIBRES or request.url.path.startswith(LIBRES_PREFIJO):
             return await call_next(request)
         if acceso.sesion_valida(request.cookies.get(COOKIE)):
             return await call_next(request)

@@ -59,6 +59,8 @@
     - Probado con WhatsApp real: `/llamar` desde un número autorizado inicia la llamada y el mismo mensaje desde otro número no hace nada.
     - El panel queda como respaldo. Vincular el WhatsApp de la asistente sigue necesitando una pantalla para el QR (panel o `make vincular`).
 
+- [x] T29 Identidad de Sabia en el panel: colores, tipografías (Fraunces y Manrope, servidas por el propio panel, licencia OFL) y la ramita en el encabezado, el favicon y la pantalla de acceso, sin cambiar rutas ni lógica. Legible en celular (360 px) y escritorio, contraste AA (est: 3h, real: 0.2h)
+
 ## Iteración 4: estabilidad de la llamada
 
 - [ ] T27 Sesión nueva de Gemini tras una caída: cuando Gemini Live cierra la sesión con error (`1011`) y la reanudación falla (`1008`), el bot abre una sesión nueva dentro de la misma llamada, sin colgar (est: 6h)
